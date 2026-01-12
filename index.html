@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Concrete Restoration Training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-card: #242424;
+            --bg-surface: #2d2d2d;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --accent: #e07a3a;
+            --accent-dim: #c46a30;
+            --warning: #d4a24c;
+            --border: #3a3a3a;
+            --success: #4a9c6d;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .site-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .site-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        /* Index Toggle Button */
+        .index-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .index-toggle:hover {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+        }
+
+        .index-toggle svg {
+            transition: transform 0.2s ease;
+        }
+
+        .index-toggle.open svg {
+            transform: rotate(180deg);
+        }
+
+        /* Video Index Panel */
+        .video-index {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .video-index.open {
+            max-height: 600px;
+        }
+
+        .video-index-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .index-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .index-list {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .index-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.75rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .index-item:hover {
+            background: var(--bg-primary);
+            border-color: var(--accent-dim);
+        }
+
+        .index-item.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .index-item.active .index-item-num {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .index-item.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .index-item.disabled:hover {
+            background: var(--bg-surface);
+            border-color: var(--border);
+        }
+
+        .index-item-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: var(--bg-primary);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            min-width: 1.8rem;
+            text-align: center;
+        }
+
+        .index-item-title {
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .index-item-duration {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .index-item.active .index-item-duration {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Video Section */
+        .video-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-number {
+            background: var(--accent);
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .video-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .video-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Video Container - Responsive */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-tip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            padding: 0.6rem 0.8rem;
+            background: var(--bg-surface);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .video-tip svg {
+            flex-shrink: 0;
+        }
+
+        /* Instructions Section */
+        .instructions {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+        }
+
+        .instructions-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .instructions-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Tools & Materials */
+        .tools-section {
+            background: var(--bg-surface);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .tools-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .tools-list {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        /* Instruction Cards */
+        .instruction-card {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .instruction-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .instruction-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .instruction-concept {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .instruction-action {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .instruction-action strong {
+            color: var(--text-primary);
+        }
+
+        .instruction-goal {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding-left: 0.75rem;
+            border-left: 2px solid var(--accent-dim);
+        }
+
+        /* Warning/Error styling */
+        .instruction-warning {
+            background: rgba(212, 162, 76, 0.1);
+            border-left: 3px solid var(--warning);
+            padding: 0.75rem;
+            border-radius: 0 6px 6px 0;
+            margin: 0.5rem 0;
+        }
+
+        .instruction-warning .warning-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--warning);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.3rem;
+        }
+
+        .instruction-warning p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Video Navigation */
+        .video-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 0.8rem 1rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-family: inherit;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--accent-dim);
+        }
+
+        .nav-btn.current {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            cursor: default;
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Desktop adjustments */
+        @media (min-width: 600px) {
+            .main {
+                padding: 1.5rem;
+            }
+
+            .video-title {
+                font-size: 1.4rem;
+            }
+
+            .instructions {
+                padding: 1.5rem;
+            }
+
+            .video-tip {
+                display: none;
+            }
+
+            .index-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Landscape phone optimization */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .header {
+                padding: 0.5rem 1rem;
+            }
+
+            .site-subtitle {
+                display: none;
+            }
+
+            .video-container {
+                max-height: 70vh;
+                padding-bottom: 0;
+                height: 70vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-text">
+                <h1 class="site-title">Concrete Restoration Training</h1>
+                <p class="site-subtitle">Base Coat Application Series</p>
+            </div>
+            <button class="index-toggle" onclick="toggleIndex()" aria-expanded="false" aria-controls="video-index">
+                <span>All Videos</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Video Index Panel -->
+    <nav class="video-index" id="video-index">
+        <div class="video-index-inner">
+            <div class="index-title">Jump to Video</div>
+            <ul class="index-list">
+                <li>
+                    <a href="#video-1" class="index-item active" onclick="closeIndex()">
+                        <span class="index-item-num">01</span>
+                        <span class="index-item-title">Introduction to Base Coat Principles</span>
+                        <span class="index-item-duration">4 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-2" class="index-item disabled">
+                        <span class="index-item-num">02</span>
+                        <span class="index-item-title">Material Properties & Working Times</span>
+                        <span class="index-item-duration">3 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-3" class="index-item disabled">
+                        <span class="index-item-num">03</span>
+                        <span class="index-item-title">Setting Up: Initial Application</span>
+                        <span class="index-item-duration">5 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-4" class="index-item disabled">
+                        <span class="index-item-num">04</span>
+                        <span class="index-item-title">Rubbing Mud Into Corners</span>
+                        <span class="index-item-duration">3 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-5" class="index-item disabled">
+                        <span class="index-item-num">05</span>
+                        <span class="index-item-title">Application Technique Demo</span>
+                        <span class="index-item-duration">3 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-6" class="index-item disabled">
+                        <span class="index-item-num">06</span>
+                        <span class="index-item-title">Slicing Proud Material (Big Cut)</span>
+                        <span class="index-item-duration">4 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-7" class="index-item disabled">
+                        <span class="index-item-num">07</span>
+                        <span class="index-item-title">Slicing Sand Base Coat</span>
+                        <span class="index-item-duration">4 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-8" class="index-item disabled">
+                        <span class="index-item-num">08</span>
+                        <span class="index-item-title">Complete Base Coat Process</span>
+                        <span class="index-item-duration">4 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-9" class="index-item disabled">
+                        <span class="index-item-num">09</span>
+                        <span class="index-item-title">Corner Work Continuation</span>
+                        <span class="index-item-duration">3 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-10" class="index-item disabled">
+                        <span class="index-item-num">10</span>
+                        <span class="index-item-title">Extended Application Session</span>
+                        <span class="index-item-duration">4 min</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#video-11" class="index-item disabled">
+                        <span class="index-item-num">11</span>
+                        <span class="index-item-title">Finishing Techniques & Corrections</span>
+                        <span class="index-item-duration">5 min</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <!-- Video 1 Section -->
+        <section class="video-section" id="video-1">
+            <div class="video-header">
+                <span class="video-number">01</span>
+                <h2 class="video-title">Introduction to Base Coat Principles</h2>
+            </div>
+            <p class="video-meta">Duration: 4 min • Theory of Aggregate & Base Coats</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/1NvKbBi3teleGSIfj5lJLhVPCbBzHPpBx/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-tip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                    <line x1="12" y1="18" x2="12" y2="18"/>
+                </svg>
+                <span>Tap video, then tap fullscreen icon for best viewing. Rotate phone for landscape.</span>
+            </div>
+        </section>
+
+        <!-- Instructions Section -->
+        <section class="instructions">
+            <div class="instructions-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <h3 class="instructions-title">Field Instructions</h3>
+            </div>
+
+            <!-- Tools & Materials -->
+            <div class="tools-section">
+                <div class="tools-label">🛠 Tools & Materials</div>
+                <p class="tools-list">Base Coat/Scratch Coat mix, Aggregate (Sand), Trowel</p>
+            </div>
+
+            <!-- Instruction Cards -->
+            <div class="instruction-card">
+                <div class="instruction-time">00:00</div>
+                <div class="instruction-concept">Understanding Thickness</div>
+                <p class="instruction-action"><strong>Concept:</strong> Aggregate (sand) size dictates your layer thickness. You cannot force a layer to be thinner than the grains of sand within it.</p>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-time">00:15</div>
+                <div class="instruction-concept">The "Tight Pull" Technique</div>
+                <p class="instruction-action"><strong>Action:</strong> Apply enough pressure to the trowel to squeeze the material down to a single grain of sand thick.</p>
+                <p class="instruction-goal"><strong>Goal:</strong> This ensures the coat remains flat, consistent, and adheres properly.</p>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-time">00:26</div>
+                <div class="instruction-concept">Avoiding Stacked Grains</div>
+                <div class="instruction-warning">
+                    <div class="warning-label">⚠️ Common Error</div>
+                    <p>If you apply the material too thick, the sand grains stack on top of each other.</p>
+                </div>
+                <p class="instruction-action"><strong>Result:</strong> This creates lumps and a wavy surface, often referred to as "wavy gravy."</p>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-time">01:00</div>
+                <div class="instruction-concept">Avoid "Buttering the Bread"</div>
+                <div class="instruction-warning">
+                    <div class="warning-label">⚠️ Common Error</div>
+                    <p>Do not apply a thick, loose layer without compressing the aggregate.</p>
+                </div>
+                <p class="instruction-action"><strong>Result:</strong> This destroys the flatness and integrity of the wall's plane.</p>
+            </div>
+
+            <div class="instruction-card">
+                <div class="instruction-time">01:28</div>
+                <div class="instruction-concept">Handling Large Aggregate</div>
+                <p class="instruction-action"><strong>Expectation:</strong> Large sand will create a "crunchy" finish with chatter marks. This is acceptable as long as the thickness is consistent with the aggregate size.</p>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="video-nav">
+                <button class="nav-btn disabled">← Previous</button>
+                <button class="nav-btn current">1 of 11</button>
+                <button class="nav-btn disabled">Next →</button>
+            </nav>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Concrete Restoration Training • Base Coat Series</p>
+    </footer>
+
+    <script>
+        function toggleIndex() {
+            const index = document.getElementById('video-index');
+            const toggle = document.querySelector('.index-toggle');
+            const isOpen = index.classList.contains('open');
+            
+            index.classList.toggle('open');
+            toggle.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', !isOpen);
+        }
+
+        function closeIndex() {
+            const index = document.getElementById('video-index');
+            const toggle = document.querySelector('.index-toggle');
+            
+            index.classList.remove('open');
+            toggle.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        // Close index when clicking outside
+        document.addEventListener('click', function(event) {
+            const index = document.getElementById('video-index');
+            const toggle = document.querySelector('.index-toggle');
+            
+            if (!index.contains(event.target) && !toggle.contains(event.target)) {
+                closeIndex();
+            }
+        });
+    </script>
+</body>
+</html>
