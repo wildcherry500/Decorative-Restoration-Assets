@@ -19,7 +19,8 @@
             --bg-card: #242424;
             --bg-surface: #2d2d2d;
             --text-primary: #f5f5f5;
-            --text-secondary: #a0a0a0;
+            --text-secondary: #d0d0d0; /* Lightened for field visibility */
+            --text-muted: #b0b0b0;
             --accent: #e07a3a;
             --accent-dim: #c46a30;
             --warning: #d4a24c;
@@ -71,7 +72,7 @@
 
         .site-subtitle {
             font-size: 0.8rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             margin-top: 0.2rem;
         }
 
@@ -114,7 +115,8 @@
         }
 
         .video-index.open {
-            max-height: 600px;
+            max-height: 800px;
+            overflow-y: auto;
         }
 
         .video-index-inner {
@@ -128,7 +130,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             margin-bottom: 0.75rem;
         }
 
@@ -166,16 +168,6 @@
             background: rgba(255,255,255,0.2);
         }
 
-        .index-item.disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .index-item.disabled:hover {
-            background: var(--bg-surface);
-            border-color: var(--border);
-        }
-
         .index-item-num {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
@@ -194,7 +186,7 @@
 
         .index-item-duration {
             font-size: 0.75rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
         }
 
         .index-item.active .index-item-duration {
@@ -387,6 +379,13 @@
             margin: 0;
         }
 
+        /* Section Separator */
+        .section-separator {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 3rem 0;
+        }
+
         /* Video Navigation */
         .video-nav {
             display: flex;
@@ -435,7 +434,7 @@
         .footer {
             text-align: center;
             padding: 2rem 1rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             font-size: 0.8rem;
         }
 
@@ -502,77 +501,77 @@
             <div class="index-title">Jump to Video</div>
             <ul class="index-list">
                 <li>
-                    <a href="#video-1" class="index-item active" onclick="closeIndex()">
+                    <a href="#video-1" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">01</span>
-                        <span class="index-item-title">Introduction to Base Coat Principles</span>
+                        <span class="index-item-title">Theory of Aggregate & Base Coats</span>
                         <span class="index-item-duration">4 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-2" class="index-item disabled">
+                    <a href="#video-2" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">02</span>
-                        <span class="index-item-title">Material Properties & Working Times</span>
+                        <span class="index-item-title">Hand-Packing Slurry (Honeycomb Repair)</span>
                         <span class="index-item-duration">3 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-3" class="index-item disabled">
+                    <a href="#video-3" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">03</span>
-                        <span class="index-item-title">Setting Up: Initial Application</span>
-                        <span class="index-item-duration">5 min</span>
+                        <span class="index-item-title">Comparing Patch Materials</span>
+                        <span class="index-item-duration">3 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-4" class="index-item disabled">
+                    <a href="#video-4" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">04</span>
-                        <span class="index-item-title">Rubbing Mud Into Corners</span>
+                        <span class="index-item-title">Packing Corners</span>
                         <span class="index-item-duration">3 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-5" class="index-item disabled">
+                    <a href="#video-5" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">05</span>
-                        <span class="index-item-title">Application Technique Demo</span>
+                        <span class="index-item-title">Slicing Excess (Small Tool)</span>
                         <span class="index-item-duration">3 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-6" class="index-item disabled">
+                    <a href="#video-6" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">06</span>
-                        <span class="index-item-title">Slicing Proud Material (Big Cut)</span>
+                        <span class="index-item-title">Slicing Wide Patches</span>
                         <span class="index-item-duration">4 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-7" class="index-item disabled">
+                    <a href="#video-7" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">07</span>
-                        <span class="index-item-title">Slicing Sand Base Coat</span>
+                        <span class="index-item-title">Slicing Built-Up Edges</span>
                         <span class="index-item-duration">4 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-8" class="index-item disabled">
+                    <a href="#video-8" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">08</span>
                         <span class="index-item-title">Complete Base Coat Process</span>
                         <span class="index-item-duration">4 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-9" class="index-item disabled">
+                    <a href="#video-9" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">09</span>
                         <span class="index-item-title">Corner Work Continuation</span>
                         <span class="index-item-duration">3 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-10" class="index-item disabled">
+                    <a href="#video-10" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">10</span>
                         <span class="index-item-title">Extended Application Session</span>
                         <span class="index-item-duration">4 min</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#video-11" class="index-item disabled">
+                    <a href="#video-11" class="index-item" onclick="closeIndex()">
                         <span class="index-item-num">11</span>
                         <span class="index-item-title">Finishing Techniques & Corrections</span>
                         <span class="index-item-duration">5 min</span>
@@ -587,13 +586,13 @@
         <section class="video-section" id="video-1">
             <div class="video-header">
                 <span class="video-number">01</span>
-                <h2 class="video-title">Introduction to Base Coat Principles</h2>
+                <h2 class="video-title">Theory of Aggregate & Base Coats</h2>
             </div>
-            <p class="video-meta">Duration: 4 min • Theory of Aggregate & Base Coats</p>
+            <p class="video-meta">Duration: 4 min • Whiteboard Explanation</p>
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/1NvKbBi3teleGSIfj5lJLhVPCbBzHPpBx/preview" 
+                    src="https://drive.google.com/file/d/1otK-yvBHVZSh9C_jgJNOWoA81eCT8hnU/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -608,7 +607,7 @@
             </div>
         </section>
 
-        <!-- Instructions Section -->
+        <!-- Instructions Section for Video 1 -->
         <section class="instructions">
             <div class="instructions-header">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -666,18 +665,511 @@
                 <div class="instruction-concept">Handling Large Aggregate</div>
                 <p class="instruction-action"><strong>Expectation:</strong> Large sand will create a "crunchy" finish with chatter marks. This is acceptable as long as the thickness is consistent with the aggregate size.</p>
             </div>
-
-            <!-- Navigation -->
-            <nav class="video-nav">
-                <button class="nav-btn disabled">← Previous</button>
-                <button class="nav-btn current">1 of 11</button>
-                <button class="nav-btn disabled">Next →</button>
-            </nav>
         </section>
+
+        <!-- SEPARATOR -->
+        <hr class="section-separator">
+
+        <!-- Video 02 Section -->
+        <section class="video-section" id="video-2">
+            <div class="video-header">
+                <span class="video-number">02</span>
+                <h2 class="video-title">Hand-Packing Slurry (Honeycomb Repair)</h2>
+            </div>
+            <p class="video-meta">Duration: ~3 min • Deep Void Repair Technique</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_02_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Cement-All (Rapid Set), Gloved Hand.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Hand-Packing Honeycombing</div>
+                    <p class="instruction-action"><strong>Technique:</strong> Use a gloved hand to forcefully "cram" and rub wet material into deep voids.</p>
+                    <p class="instruction-goal"><strong>Goal:</strong> To "slime" the divots ensuring a secure mechanical bond.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:26</div>
+                    <div class="instruction-concept">Managing Slump</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Gravity Warning</div>
+                        <p>Wet mix cannot support its own weight on vertical surfaces yet.</p>
+                    </div>
+                    <p class="instruction-action"><strong>Action:</strong> Keep pressing the material back into place until it begins to grab.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:41</div>
+                    <div class="instruction-concept">Bulk Application</div>
+                    <p class="instruction-action"><strong>Action:</strong> Once the bonding coat is keyed in, grab a "wad" of material and press firmly to build thickness.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 03 Section -->
+        <section class="video-section" id="video-3">
+            <div class="video-header">
+                <span class="video-number">03</span>
+                <h2 class="video-title">Comparing Patch Materials</h2>
+            </div>
+            <p class="video-meta">Duration: ~3 min • Sand Base Coat vs. Rapid Set</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_03_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Sand Base Coat (Grey), Cement-All (Rapid Set).</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Sand Base Coat Properties</div>
+                    <p class="instruction-action"><strong>Benefit:</strong> This mix is forgiving. It stays workable for a long time and can be re-tempered with liquid if it stiffens.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:18</div>
+                    <div class="instruction-concept">Rapid Set (Cement-All)</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ 5-Minute Set Time</div>
+                        <p>This material uses different chemistry and hardens rock-solid in minutes.</p>
+                    </div>
+                    <p class="instruction-action"><strong>Rule:</strong> Work immediately. Mix small batches. Do NOT try to re-temper it once it sets.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 04 Section -->
+        <section class="video-section" id="video-4">
+            <div class="video-header">
+                <span class="video-number">04</span>
+                <h2 class="video-title">Packing Corners</h2>
+            </div>
+            <p class="video-meta">Duration: ~3 min • Initial Corner Application</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_04_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Patch Mud (Thick Mix), Gloved Hand.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Corner Bonding Technique</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Do Not Layer</div>
+                        <p>Do not simply layer mud on top of the damage; it will fall off.</p>
+                    </div>
+                    <p class="instruction-action"><strong>Action:</strong> Forcefully rub the mud into the corner edge with your finger.</p>
+                    <p class="instruction-goal"><strong>Goal:</strong> Manual pressure creates the adhesion needed to build up the profile later.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 05 Section -->
+        <section class="video-section" id="video-5">
+            <div class="video-header">
+                <span class="video-number">05</span>
+                <h2 class="video-title">Slicing Excess (Small Tool)</h2>
+            </div>
+            <p class="video-meta">Duration: ~3 min • Leveling Small Patches</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_05_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">6-Inch Flexible Putty Knife.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:16</div>
+                    <div class="instruction-concept">The "Imprint Test"</div>
+                    <p class="instruction-action"><strong>Test:</strong> Poke the patch firmly with your finger.</p>
+                    <p class="instruction-goal"><strong>Goal:</strong> If it leaves NO indentation, it is ready to slice.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:25</div>
+                    <div class="instruction-concept">Slicing Technique</div>
+                    <p class="instruction-action"><strong>Action:</strong> Hold the blade flat against the surrounding surface to use it as a guide.</p>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Avoid Gouging</div>
+                        <p>Do not let the edge of the blade drop into the soft patch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 06 Section -->
+        <section class="video-section" id="video-6">
+            <div class="video-header">
+                <span class="video-number">06</span>
+                <h2 class="video-title">Slicing Wide Patches</h2>
+            </div>
+            <p class="video-meta">Duration: ~4 min • Using a Darby/Float</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_06_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Wide Float or Darby (Must be wider than patch).</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Verification</div>
+                    <p class="instruction-action"><strong>Check:</strong> Ensure base coat is not soupy and sounds firm when tapped.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:43</div>
+                    <div class="instruction-concept">Bridging Strategy</div>
+                    <p class="instruction-action"><strong>Concept:</strong> Use a tool wider than the patch to bridge the gap, riding on the solid walls on either side.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:55</div>
+                    <div class="instruction-concept">The "No Mud" Slice</div>
+                    <p class="instruction-action"><strong>Technique:</strong> Start the blade on the clean wall ("no mud"), slide across the patch, and lift.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 07 Section -->
+        <section class="video-section" id="video-7">
+            <div class="video-header">
+                <span class="video-number">07</span>
+                <h2 class="video-title">Slicing Built-Up Edges</h2>
+            </div>
+            <p class="video-meta">Duration: ~4 min • Corner Preservation</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_07_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Flexible Putty Knife, Patch Mud.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Direction of Cut</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Do Not Slice Outward</div>
+                        <p>Slicing away from the block will push material off and break the corner.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:00</div>
+                    <div class="instruction-concept">The "Pull In" Technique</div>
+                    <p class="instruction-action"><strong>Action:</strong> Slice *inward*, pushing the blade toward the center of the mass to compress the material.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:45</div>
+                    <div class="instruction-concept">Spot Filling</div>
+                    <p class="instruction-action"><strong>Tip:</strong> Use the knife tip to press mud into pinholes, then slice flush immediately.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 08 Section -->
+        <section class="video-section" id="video-8">
+            <div class="video-header">
+                <span class="video-number">08</span>
+                <h2 class="video-title">Complete Base Coat Process</h2>
+            </div>
+            <p class="video-meta">Duration: ~4 min • Mixing & Stiff-Arm Technique</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_08_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Wunderfixx, 70-grit Silica Sand, Acrylic Admixture, Flexible Putty Knife.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:13</div>
+                    <div class="instruction-concept">The Mix Recipe</div>
+                    <p class="instruction-action"><strong>Ratio:</strong> Equal parts Wunderfixx and 70-grit silica sand.</p>
+                    <p class="instruction-action"><strong>Liquid:</strong> Dribble in Acrylic Admixture slowly. Aim for a thick paste (thicker than mayonnaise) that won't slump.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:27</div>
+                    <div class="instruction-concept">Creating the "Lump"</div>
+                    <p class="instruction-action"><strong>Action:</strong> Forcefully shove thick mud into corner voids. Do not try to square it yet; just build a lump to carve later.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">02:24</div>
+                    <div class="instruction-concept">Stiff-Arm Floating</div>
+                    <p class="instruction-action"><strong>Technique:</strong> Lock your wrist and elbow. Move the blade in a smooth oval motion using only your shoulder.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 09 Section -->
+        <section class="video-section" id="video-9">
+            <div class="video-header">
+                <span class="video-number">09</span>
+                <h2 class="video-title">Corner Work Continuation</h2>
+            </div>
+            <p class="video-meta">Duration: ~3 min • Pin-Point Filling</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_09_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Wunderfixx/Sand Mix, Small Spatula, Damp Rag/Cloth.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:52</div>
+                    <div class="instruction-concept">Keeping it Clean</div>
+                    <p class="instruction-action"><strong>Action:</strong> Wipe away any excess mud from the surrounding wall immediately with a damp rag.</p>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ No Smearing</div>
+                        <p>Do not smear material over the finished surface; keep the repair localized.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:06</div>
+                    <div class="instruction-concept">"Little Balls" Technique</div>
+                    <p class="instruction-action"><strong>Technique:</strong> For precise filling, use a drier, stiffer mix. Roll small amounts into little balls with your fingers.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:55</div>
+                    <div class="instruction-concept">Plugging the Void</div>
+                    <p class="instruction-action"><strong>Action:</strong> Press the pre-formed ball of stiff mud directly into the hole.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 10 Section -->
+        <section class="video-section" id="video-10">
+            <div class="video-header">
+                <span class="video-number">10</span>
+                <h2 class="video-title">Extended Application Session</h2>
+            </div>
+            <p class="video-meta">Duration: ~4 min • Surface Cleaning & Flattening</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_10_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Damp Sponge, Flexible Putty Knife, Fast-Setting Patch Mix.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Clean While You Work</div>
+                    <p class="instruction-action"><strong>Action:</strong> Use a damp sponge to wipe excess mud off the surrounding block face immediately.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:23</div>
+                    <div class="instruction-concept">Flattening the Patch</div>
+                    <p class="instruction-action"><strong>Action:</strong> Wipe your putty knife flat across the wet patch to knock down ridges. Do not over-work it.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">02:42</div>
+                    <div class="instruction-concept">Re-tempering Rule</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Risk of Cracking</div>
+                        <p>Ideally, do not add water after the mix starts to set.</p>
+                    </div>
+                    <p class="instruction-action"><strong>Exception:</strong> For small cosmetic fills only, you may add a tiny splash ("a molecule") of liquid.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-separator">
+
+        <!-- Video 11 Section -->
+        <section class="video-section" id="video-11">
+            <div class="video-header">
+                <span class="video-number">11</span>
+                <h2 class="video-title">Finishing Techniques & Corrections</h2>
+            </div>
+            <p class="video-meta">Duration: ~5 min • Final Corner Touches</p>
+            
+            <div class="video-container">
+                <iframe 
+                    src="https://drive.google.com/file/d/INSERT_VIDEO_11_ID_HERE/preview" 
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <h3 class="instructions-title">Field Instructions</h3>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Patch Mud, 6-Inch Putty Knife.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Corner Direction Rule</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Do Not Pull Off</div>
+                        <p>Do not pull your trowel *off* the edge of a corner. This will pull the mud off with it.</p>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:27</div>
+                    <div class="instruction-concept">The "Wipe On" Technique</div>
+                    <p class="instruction-action"><strong>Action:</strong> Start your blade at the very corner edge and wipe the mud *onto* the face of the block.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">02:46</div>
+                    <div class="instruction-concept">Fixing Chatter Marks</div>
+                    <p class="instruction-action"><strong>Problem:</strong> If you see "chatter marks" (small ripples)...</p>
+                    <p class="instruction-action"><strong>Solution:</strong> Use a very light touch and wipe the knife in the *opposite* direction to smooth them out.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">03:36</div>
+                    <div class="instruction-concept">The "Center-In" Rule</div>
+                    <p class="instruction-action"><strong>Concept:</strong> Always work from the outside edge *in* toward the center to protect the corner from breaking.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="footer">
         <p>Concrete Restoration Training • Base Coat Series</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">© Decorative Restoration</p>
     </footer>
 
     <script>
@@ -689,6 +1181,11 @@
             index.classList.toggle('open');
             toggle.classList.toggle('open');
             toggle.setAttribute('aria-expanded', !isOpen);
+            
+            // If opening the index, scroll to top to see all videos
+            if (!isOpen) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
 
         function closeIndex() {
@@ -708,6 +1205,31 @@
             if (!index.contains(event.target) && !toggle.contains(event.target)) {
                 closeIndex();
             }
+        });
+
+        // Highlight current video in index based on scroll position
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const videoId = entry.target.id;
+                    document.querySelectorAll('.index-item').forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === '#' + videoId) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.video-section').forEach(section => {
+            observer.observe(section);
         });
     </script>
 </body>
