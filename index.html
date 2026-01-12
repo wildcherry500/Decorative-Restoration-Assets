@@ -19,7 +19,7 @@
             --bg-card: #242424;
             --bg-surface: #2d2d2d;
             --text-primary: #f5f5f5;
-            --text-secondary: #d0d0d0; /* Lightened for field visibility */
+            --text-secondary: #d0d0d0;
             --text-muted: #b0b0b0;
             --accent: #e07a3a;
             --accent-dim: #c46a30;
@@ -386,50 +386,6 @@
             margin: 3rem 0;
         }
 
-        /* Video Navigation */
-        .video-nav {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            flex-wrap: wrap;
-        }
-
-        .nav-btn {
-            flex: 1;
-            min-width: 100px;
-            padding: 0.8rem 1rem;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            font-family: inherit;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .nav-btn:hover {
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border-color: var(--accent-dim);
-        }
-
-        .nav-btn.current {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-            cursor: default;
-        }
-
-        .nav-btn.disabled {
-            opacity: 0.4;
-            pointer-events: none;
-        }
-
         /* Footer */
         .footer {
             text-align: center;
@@ -605,65 +561,63 @@
                 </svg>
                 <span>Tap video, then tap fullscreen icon for best viewing. Rotate phone for landscape.</span>
             </div>
-        </section>
 
-        <!-- Instructions Section for Video 1 -->
-        <section class="instructions">
-            <div class="instructions-header">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                    <polyline points="14 2 14 8 20 8"/>
-                    <line x1="16" y1="13" x2="8" y2="13"/>
-                    <line x1="16" y1="17" x2="8" y2="17"/>
-                    <polyline points="10 9 9 9 8 9"/>
-                </svg>
-                <h3 class="instructions-title">Field Instructions</h3>
-            </div>
-
-            <!-- Tools & Materials -->
-            <div class="tools-section">
-                <div class="tools-label">🛠 Tools & Materials</div>
-                <p class="tools-list">Base Coat/Scratch Coat mix, Aggregate (Sand), Trowel</p>
-            </div>
-
-            <!-- Instruction Cards -->
-            <div class="instruction-card">
-                <div class="instruction-time">00:00</div>
-                <div class="instruction-concept">Understanding Thickness</div>
-                <p class="instruction-action"><strong>Concept:</strong> Aggregate (sand) size dictates your layer thickness. You cannot force a layer to be thinner than the grains of sand within it.</p>
-            </div>
-
-            <div class="instruction-card">
-                <div class="instruction-time">00:15</div>
-                <div class="instruction-concept">The "Tight Pull" Technique</div>
-                <p class="instruction-action"><strong>Action:</strong> Apply enough pressure to the trowel to squeeze the material down to a single grain of sand thick.</p>
-                <p class="instruction-goal"><strong>Goal:</strong> This ensures the coat remains flat, consistent, and adheres properly.</p>
-            </div>
-
-            <div class="instruction-card">
-                <div class="instruction-time">00:26</div>
-                <div class="instruction-concept">Avoiding Stacked Grains</div>
-                <div class="instruction-warning">
-                    <div class="warning-label">⚠️ Common Error</div>
-                    <p>If you apply the material too thick, the sand grains stack on top of each other.</p>
+            <!-- Instructions Section -->
+            <div class="instructions" style="margin-top: 1.5rem;">
+                <div class="instructions-header">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    <h3 class="instructions-title">Field Instructions</h3>
                 </div>
-                <p class="instruction-action"><strong>Result:</strong> This creates lumps and a wavy surface, often referred to as "wavy gravy."</p>
-            </div>
 
-            <div class="instruction-card">
-                <div class="instruction-time">01:00</div>
-                <div class="instruction-concept">Avoid "Buttering the Bread"</div>
-                <div class="instruction-warning">
-                    <div class="warning-label">⚠️ Common Error</div>
-                    <p>Do not apply a thick, loose layer without compressing the aggregate.</p>
+                <div class="tools-section">
+                    <div class="tools-label">🛠 Tools & Materials</div>
+                    <p class="tools-list">Base Coat/Scratch Coat mix, Aggregate (Sand), Trowel</p>
                 </div>
-                <p class="instruction-action"><strong>Result:</strong> This destroys the flatness and integrity of the wall's plane.</p>
-            </div>
 
-            <div class="instruction-card">
-                <div class="instruction-time">01:28</div>
-                <div class="instruction-concept">Handling Large Aggregate</div>
-                <p class="instruction-action"><strong>Expectation:</strong> Large sand will create a "crunchy" finish with chatter marks. This is acceptable as long as the thickness is consistent with the aggregate size.</p>
+                <div class="instruction-card">
+                    <div class="instruction-time">00:00</div>
+                    <div class="instruction-concept">Understanding Thickness</div>
+                    <p class="instruction-action"><strong>Concept:</strong> Aggregate (sand) size dictates your layer thickness. You cannot force a layer to be thinner than the grains of sand within it.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:15</div>
+                    <div class="instruction-concept">The "Tight Pull" Technique</div>
+                    <p class="instruction-action"><strong>Action:</strong> Apply enough pressure to the trowel to squeeze the material down to a single grain of sand thick.</p>
+                    <p class="instruction-goal"><strong>Goal:</strong> This ensures the coat remains flat, consistent, and adheres properly.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">00:26</div>
+                    <div class="instruction-concept">Avoiding Stacked Grains</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Common Error</div>
+                        <p>If you apply the material too thick, the sand grains stack on top of each other.</p>
+                    </div>
+                    <p class="instruction-action"><strong>Result:</strong> This creates lumps and a wavy surface, often referred to as "wavy gravy."</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:00</div>
+                    <div class="instruction-concept">Avoid "Buttering the Bread"</div>
+                    <div class="instruction-warning">
+                        <div class="warning-label">⚠️ Common Error</div>
+                        <p>Do not apply a thick, loose layer without compressing the aggregate.</p>
+                    </div>
+                    <p class="instruction-action"><strong>Result:</strong> This destroys the flatness and integrity of the wall's plane.</p>
+                </div>
+
+                <div class="instruction-card">
+                    <div class="instruction-time">01:28</div>
+                    <div class="instruction-concept">Handling Large Aggregate</div>
+                    <p class="instruction-action"><strong>Expectation:</strong> Large sand will create a "crunchy" finish with chatter marks. This is acceptable as long as the thickness is consistent with the aggregate size.</p>
+                </div>
             </div>
         </section>
 
@@ -680,7 +634,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_02_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/17ApiW1fAg7jYmtLMZCJnG1DMSy7xVl5C/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -733,7 +687,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_03_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1Gw6WRQgbEokM1UXfEKrJqazaLaCtk4X8/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -779,7 +733,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_04_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1qVZEts2h3F-KmHhO5nJM8AJKB0gHbDIW/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -820,7 +774,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_05_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1SXN06YlFlV4-X6HO6gHC6grz4x2YzJ5j/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -867,7 +821,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_06_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1gbE58AJKFCnZxrqEcAW8sWnV2wmTEhod/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -915,7 +869,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_07_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1byezYq7_fid0J7NNycamgdaybIRI6uDx/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -966,7 +920,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_08_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1CnoHuHCMiCMwpRyFBw6ouuyffXE3N2RB/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -1015,7 +969,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_09_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1cH5QnrdFskm_ppvvU2KSVa4YncTJ-_Cg/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -1067,7 +1021,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_10_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1kh8qjSp90wiswik9mgOm-PWLdBheENF2/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
@@ -1119,7 +1073,7 @@
             
             <div class="video-container">
                 <iframe 
-                    src="https://drive.google.com/file/d/INSERT_VIDEO_11_ID_HERE/preview" 
+                    src="https://drive.google.com/file/d/1AIbXNrMYBpQvJPWPRAYJh4BFJ5pVL69V/preview" 
                     allow="autoplay; fullscreen"
                     allowfullscreen>
                 </iframe>
